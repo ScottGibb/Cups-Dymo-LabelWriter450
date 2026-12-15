@@ -101,7 +101,7 @@ jobs:
           (github.event_name == 'push' ||
           github.event.pull_request.head.repo.full_name == github.repository) &&
           !contains(github.event.head_commit.message, 'skip fix')
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           message: |
             MegaLinter has automatically applied linters fixes on this PR.
