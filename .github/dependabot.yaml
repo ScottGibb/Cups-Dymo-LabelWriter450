@@ -1,7 +1,6 @@
 # Keep GitHub Actions and the Docker base image current. Dependabot uses
 # conventional commit prefixes so release-please can classify updates.
 ---
-
 version: 2
 updates:
   - package-ecosystem: "github-actions"

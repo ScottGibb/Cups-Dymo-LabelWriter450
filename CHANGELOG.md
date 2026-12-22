@@ -2,7 +2,6 @@
 
 ## [3.0.0](https://github.com/ScottGibb/Cups-Dymo-LabelWriter450/compare/v2.0.0...v3.0.0) (2026-07-17)
 
-
 ### ⚠ BREAKING CHANGES
 
 * Existing client queues must use the model-specific DYMO LabelWriter 450 driver and the matching platform helper; generic, AirPrint, and class-driver queues are no longer supported.
@@ -14,7 +13,6 @@
 * **clients:** add Linux and Windows queue helpers ([9daf9f1](https://github.com/ScottGibb/Cups-Dymo-LabelWriter450/commit/9daf9f131f49f414d6b7be36bc26ad3b094be599))
 * Codex Generated Overhaul ([3f06124](https://github.com/ScottGibb/Cups-Dymo-LabelWriter450/commit/3f061243facf863c58dcc1d833d57884909d38c1))
 * require platform-specific client setup ([fb3ab5c](https://github.com/ScottGibb/Cups-Dymo-LabelWriter450/commit/fb3ab5c54b3eeae5550898398f707f17c4dfd17f))
-
 
 ### Bug Fixes
 

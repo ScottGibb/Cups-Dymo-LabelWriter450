@@ -19,7 +19,7 @@ address in an `IPP_URI`/`IppUri` variable instead of assuming a hostname.
 ## Choose the client operating system
 
 | Client  | Setup guide           | Client-side helper                    |
-| ------- | --------------------- | ------------------------------------- |
+|---------|-----------------------|---------------------------------------|
 | macOS   | [macOS](macos.md)     | `scripts/configure-macos-queue.sh`    |
 | Linux   | [Linux](linux.md)     | `scripts/configure-linux-queue.sh`    |
 | Windows | [Windows](windows.md) | `scripts/configure-windows-queue.ps1` |
