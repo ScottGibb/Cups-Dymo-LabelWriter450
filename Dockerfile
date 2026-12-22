@@ -1,4 +1,5 @@
-FROM debian:bookworm-slim
+# Trixie still ships armel (linux/arm/v5) for the ARMv6 Pi Zero and Zero W.
+FROM debian:trixie-slim
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -7,12 +8,12 @@ ARG DEBIAN_FRONTEND=noninteractive
 # SDK at build time.
 RUN apt-get update \
     && apt-get install --no-install-recommends --yes \
-        cups \
-        cups-client \
-        cups-filters \
-        printer-driver-dymo \
-        tini \
-        usbutils \
+        "cups=2.4.*" \
+        "cups-client=2.4.*" \
+        "cups-filters=1.28.*" \
+        "printer-driver-dymo=1.4.*" \
+        "tini=0.19.*" \
+        "usbutils=1:018-*" \
     && rm -rf /var/lib/apt/lists/*
 
 COPY cupsd.conf /etc/cups/cupsd.conf
@@ -23,7 +24,7 @@ RUN chmod 0755 /usr/local/bin/configure-printer
 EXPOSE 631
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD lpstat -r | grep -q "scheduler is running" || exit 1
+    CMD ["/bin/sh", "-c", "lpstat -r | grep -q 'scheduler is running' || exit 1"]
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["/usr/local/bin/configure-printer"]
