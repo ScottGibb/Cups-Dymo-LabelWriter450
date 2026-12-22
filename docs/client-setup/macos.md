@@ -91,7 +91,7 @@ Use this method if Bonjour discovery is unavailable:
 3. Enter these values:
 
    | Field    | Value                                      |
-   | -------- | ------------------------------------------ |
+   |----------|--------------------------------------------|
    | Address  | `<pi-hostname-or-ip>`                      |
    | Protocol | **Internet Printing Protocol - IPP**       |
    | Queue    | `printers/dymo`                            |

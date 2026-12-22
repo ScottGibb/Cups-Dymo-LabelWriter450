@@ -1,5 +1,4 @@
 ---
-
 name: dymo-labelwriter450-example
 
 services:
@@ -7,18 +6,6 @@ services:
     build:
       context: .
     container_name: dymo-cups
-    restart: unless-stopped
-    ports:
-      - "0.0.0.0:631:631"
-    devices:
-      - /dev/bus/usb:/dev/bus/usb
-    environment:
-      DBUS_SYSTEM_BUS_ADDRESS: unix:path=/run/dbus/system_bus_socket
-      PRINTER_NAME: ${PRINTER_NAME:-dymo}
-      PRINTER_DESCRIPTION: ${PRINTER_DESCRIPTION:-DYMO LabelWriter 450}
-      PRINTER_MODEL: ${PRINTER_MODEL:-dymo:0/cups/model/lw450.ppd}
-      PRINTER_URI: ${PRINTER_URI:-}
-      DISCOVERY_INTERVAL_SECONDS: ${DISCOVERY_INTERVAL_SECONDS:-10}
     volumes:
       - type: bind
         source: /run/dbus/system_bus_socket
@@ -27,6 +14,18 @@ services:
         bind:
           create_host_path: false
       - cups-spool:/var/spool/cups
+    environment:
+      DBUS_SYSTEM_BUS_ADDRESS: unix:path=/run/dbus/system_bus_socket
+      PRINTER_NAME: ${PRINTER_NAME:-dymo}
+      PRINTER_DESCRIPTION: ${PRINTER_DESCRIPTION:-DYMO LabelWriter 450}
+      PRINTER_MODEL: ${PRINTER_MODEL:-dymo:0/cups/model/lw450.ppd}
+      PRINTER_URI: ${PRINTER_URI:-}
+      DISCOVERY_INTERVAL_SECONDS: ${DISCOVERY_INTERVAL_SECONDS:-10}
+    ports:
+      - '0.0.0.0:631:631'
+    restart: unless-stopped
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
 
 volumes:
   cups-spool:

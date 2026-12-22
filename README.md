@@ -37,7 +37,7 @@ Pi. The Pi passes the processed jobs to the USB-connected LabelWriter 450.
 The same Dockerfile builds for these Raspberry Pi systems:
 
 | Raspberry Pi system                      | `uname -m` | Docker platform |
-| ---------------------------------------- | ---------- | --------------- |
+|------------------------------------------|------------|-----------------|
 | Zero or Zero W                           | `armv6l`   | `linux/arm/v5`  |
 | Pi 4 with 32-bit Raspberry Pi OS         | `armv7l`   | `linux/arm/v7`  |
 | Pi 4 or Pi 5 with 64-bit Raspberry Pi OS | `aarch64`  | `linux/arm64`   |
@@ -70,7 +70,7 @@ they do not run inside the Raspberry Pi CUPS container. Start with the
 model-specific DYMO LabelWriter 450 driver, and apply that platform's helper.
 
 | Client  | Setup guide                                          | Helper                                |
-| ------- | ---------------------------------------------------- | ------------------------------------- |
+|---------|------------------------------------------------------|---------------------------------------|
 | macOS   | [macOS client setup](docs/client-setup/macos.md)     | `scripts/configure-macos-queue.sh`    |
 | Linux   | [Linux client setup](docs/client-setup/linux.md)     | `scripts/configure-linux-queue.sh`    |
 | Windows | [Windows client setup](docs/client-setup/windows.md) | `scripts/configure-windows-queue.ps1` |
