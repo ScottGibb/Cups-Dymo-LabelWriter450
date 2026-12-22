@@ -25,6 +25,12 @@ VALIDATE_ALL_CODEBASE: true
 OUTPUT_DETAIL: detailed
 
 MARKDOWN_MARKDOWNLINT_CONFIG_FILE: .markdownlint.json
+# Release headings repeat across versions. Check the changelog separately.
+MARKDOWN_MARKDOWNLINT_ARGUMENTS: --ignore CHANGELOG.md
+MARKDOWN_MARKDOWNLINT_PRE_COMMANDS:
+  - command: markdownlint --config .markdownlint-changelog.json CHANGELOG.md
+    cwd: workspace
+    continue_if_failed: false
 
 PLUGINS:
   - "https://raw.githubusercontent.com/wesley-dean/mega-linter-plugin-dclint/refs/heads/main/mega-linter-plugin-dclint/dclint.megalinter-descriptor.yml"
